@@ -1,0 +1,11 @@
+[Unit]
+Description=Bluetooth MIDI pairing (MPC One add-in)
+After=bluetooth.target
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+ExecStart=/opt/mpc-addins/bt-midi/pair.sh
+
+[Install]
+WantedBy=multi-user.target

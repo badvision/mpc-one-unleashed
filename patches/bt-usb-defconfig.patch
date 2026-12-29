@@ -1,0 +1,20 @@
+USB Bluetooth dongle support (btusb) for the MPC One Gen1 kernel.
+Apply to az0x-open-source mpc-g1 kernel-source/arch/arm/configs/az01_defconfig.
+
+--- a/arch/arm/configs/az01_defconfig
++++ b/arch/arm/configs/az01_defconfig
+@@ -59,6 +59,11 @@
+ CONFIG_BT=y
+ CONFIG_BT_HIDP=y
+ CONFIG_BT_HCIUART=m
+ CONFIG_BT_HCIUART_BCM=y
++CONFIG_BT_HCIBTUSB=y
++CONFIG_CIFS=m
++CONFIG_NFS_FS=m
++CONFIG_RTL8XXXU=m
++CONFIG_MAC80211=m
+ CONFIG_CFG80211=m
+ CONFIG_CFG80211_DEBUGFS=y
+@@ -360,1 +360,1 @@
+-# CONFIG_NETWORK_FILESYSTEMS is not set
++CONFIG_NETWORK_FILESYSTEMS=y

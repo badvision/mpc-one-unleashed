@@ -1,0 +1,13 @@
+[Unit]
+Description=ConnMan (foreground; the packaged unit exits spuriously on this image)
+RequiresMountsFor=/var/lib/connman
+After=dbus.service network-pre.target
+Before=network.target acvs.service
+
+[Service]
+ExecStartPre=-/usr/sbin/rfkill unblock all
+ExecStart=/usr/sbin/connmand -n
+Restart=always
+
+[Install]
+WantedBy=multi-user.target

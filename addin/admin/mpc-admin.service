@@ -1,0 +1,9 @@
+[Unit]
+Description=MPC admin page (BT pairing, seq list, journal, reboot)
+
+[Service]
+ExecStart=/opt/mpc-addins/admin/mpc-admin
+Restart=on-failure
+
+[Install]
+WantedBy=multi-user.target

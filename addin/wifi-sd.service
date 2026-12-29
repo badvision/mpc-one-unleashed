@@ -1,0 +1,11 @@
+[Unit]
+Description=Wi-Fi from SD card (MPC-SD/wifi.conf) -> ConnMan wifi.config
+After=media-MPC-SD.mount
+Before=connman-run.service
+
+[Service]
+Type=oneshot
+ExecStart=/bin/sh -c 'f=/media/MPC-SD/wifi.conf; [ -f "$f" ] || exit 0; . "$f"; [ -n "$SSID" ] && [ -n "$PSK" ] || exit 0; printf "[global]\nName = WiFi\n\n[service_wifi]\nType = wifi\nName = %s\nSecurity = psk\nPassphrase = %s\n" "$SSID" "$PSK" > /var/lib/connman/wifi.config'
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,12 @@
+[Unit]
+Description=Wi-Fi auto-connect (Edimax rtl8192cu)
+After=sysinit.target systemd-udevd.service
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+ExecStart=/usr/sbin/wpa_supplicant -B -iwlu1 -c /etc/wifi.conf
+ExecStartPost=/sbin/udhcpc -i wlu1 -q
+
+[Install]
+WantedBy=multi-user.target
