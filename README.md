@@ -85,6 +85,25 @@ docker run --rm --privileged -v "$PWD:/w" mpc-one-build \
   sh -c 'cd /w; MPCIMG2=/w/out/mpcimg2 sh scripts/build-firmware.sh'
 ```
 
+## Flashing the firmware
+
+1. Copy `out/MPC-<ver>-bt-update.img` to a **FAT32 SD card** (the only `.img` on the card; the
+   updater picks it automatically and the filename must carry the canonical version).
+2. On the MPC: **Preferences › About › SD Card Update** (the SD-card update entry on the About
+   page). The device reboots into the updater and flashes.
+
+:::warning Back up first
+Back up any important **projects, settings, and presets** before flashing — a bad flash can leave
+the device non-bootable, and the recovery path below restores the factory image, not your data.
+:::
+
+### Recovery if it won't boot
+
+If the device becomes non-bootable, **power on while holding the three-finger salute** (three pads
+pressed at once) to force it back into **update mode**, then use the **MPC Firmware tool** to load
+the factory OEM firmware image. This restores the stock OS; your add-ins and Wi-Fi config are gone
+until you reflash.
+
 ## Why there are no binaries
 
 The update image is **built from Akai's own OEM firmware**, not redistributed here. Two reasons:
