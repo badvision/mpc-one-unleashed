@@ -85,6 +85,21 @@ docker run --rm --privileged -v "$PWD:/w" mpc-one-build \
   sh -c 'cd /w; MPCIMG2=/w/out/mpcimg2 sh scripts/build-firmware.sh'
 ```
 
+## Why there are no binaries
+
+The update image is **built from Akai's own OEM firmware**, not redistributed here. Two reasons:
+
+1. **Licensing.** The rootfs, kernel source, and `MPC` binary come from inMusic's open-source drop
+   (`inmusic-software/az0x-open-source`, branch `mpc-g1/3.10`) and the OEM `.img` from Akai's
+   firmware page. Repacking them into a new image keeps those terms; shipping a prebuilt binary
+   would mean re-licensing someone else's blob.
+2. **Reproducibility.** The image is a deterministic function of (OEM pin + this repo). Building it
+   yourself guarantees the result matches the source you can read, and lets you rebase on a new OEM
+   release in one command (`track-oem.sh` → `build-kernel.sh` → `build-firmware.sh`).
+
+Build it with the Docker one-liner below; the only artifact you download from Akai is the OEM image
+that `track-oem.sh` pins.
+
 ## Rebase on OEM update
 
 `track-oem.sh` flags a new image; rerun `build-kernel.sh` + `build-firmware.sh` against the new pin.
