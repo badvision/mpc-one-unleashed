@@ -99,10 +99,12 @@ the device non-bootable, and the recovery path below restores the factory image,
 
 ### Recovery if it won't boot
 
-If the device becomes non-bootable, **power on while holding the three-finger salute** (three pads
-pressed at once) to force it back into **update mode**, then use the **MPC Firmware tool** to load
-the factory OEM firmware image. This restores the stock OS; your add-ins and Wi-Fi config are gone
-until you reflash.
+If the device becomes non-bootable, do the **three-finger salute**: hold **Full Level**, **Browse**,
+and **C/G**, then (still holding them) press the **power** button. If it still doesn't indicate
+update mode, unplug the device, plug it back in, and try again. The three-button combo is
+device-specific — refer to InMusic's documentation for other models. Once in update mode, use the
+**MPC Firmware tool** to load the factory OEM firmware image. This restores the stock OS; your
+add-ins and Wi-Fi config are gone until you reflash.
 
 ## Why there are no binaries
 
